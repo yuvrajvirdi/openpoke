@@ -88,4 +88,33 @@ async def request_chat_completion(
     raise OpenRouterError("OpenRouter request failed: unknown error")
 
 
-__all__ = ["OpenRouterError", "request_chat_completion", "OpenRouterBaseURL"]
+async def request_embeddings(
+    *,
+    model: str,
+    texts: List[str],
+    dimensions: int,
+    api_key: Optional[str] = None,
+    base_url: str = OpenRouterBaseURL,
+) -> List[List[float]]:
+    """Embed texts, returning one vector per text in the same order."""
+
+    async with httpx.AsyncClient() as client:
+        try:
+            response = await client.post(
+                f"{base_url.rstrip('/')}/embeddings",
+                headers=_headers(api_key=api_key),
+                json={"model": model, "input": texts, "dimensions": dimensions},
+                timeout=5.0,
+            )
+            response.raise_for_status()
+            items = sorted(response.json()["data"], key=lambda item: item["index"])
+            vectors = [item["embedding"] for item in items]
+        except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:
+            raise OpenRouterError(f"OpenRouter embedding request failed: {exc!r}") from exc
+
+    if len(vectors) != len(texts):
+        raise OpenRouterError("OpenRouter returned the wrong number of embeddings")
+    return vectors
+
+
+__all__ = ["OpenRouterError", "request_chat_completion", "request_embeddings", "OpenRouterBaseURL"]

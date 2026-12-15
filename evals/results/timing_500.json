@@ -1,0 +1,73 @@
+{
+  "agents": 500,
+  "shown_limit": 12,
+  "embedding_request_seconds": {
+    "median": 0.3535827500745654,
+    "slowest": 0.4246268339920789
+  },
+  "choosing": {
+    "Original: show everyone": {
+      "ranking_seconds": 5.958136171102524e-06,
+      "total_seconds": 5.958136171102524e-06
+    },
+    "Archive after 30 days": {
+      "ranking_seconds": 0.00016408413648605347,
+      "total_seconds": 0.00016408413648605347
+    },
+    "Group similar agents": {
+      "ranking_seconds": 0.00030208309181034565,
+      "total_seconds": 0.35388483316637576
+    },
+    "Most recently used": {
+      "ranking_seconds": 7.162499241530895e-05,
+      "total_seconds": 7.162499241530895e-05
+    },
+    "Word matching": {
+      "ranking_seconds": 0.0023029581643640995,
+      "total_seconds": 0.0023029581643640995
+    },
+    "Search by meaning": {
+      "ranking_seconds": 0.0037404170725494623,
+      "total_seconds": 0.3573231671471149
+    },
+    "Meaning + conversation in one search": {
+      "ranking_seconds": 0.0033443330321460962,
+      "total_seconds": 0.3569270831067115
+    },
+    "Combined, no meaning search": {
+      "ranking_seconds": 0.005477334139868617,
+      "total_seconds": 0.005477334139868617
+    },
+    "Combined (shipped)": {
+      "ranking_seconds": 0.00884666689671576,
+      "total_seconds": 0.36242941697128117
+    }
+  },
+  "model": "anthropic/claude-sonnet-5.5",
+  "reply_seconds": {
+    "original": [
+      2.7420082080643624,
+      2.13396208290942,
+      3.35369316698052,
+      2.6333472090773284,
+      2.234042458003387,
+      2.9776472081430256,
+      2.9012072081677616,
+      3.1212974169757217,
+      2.045128917088732,
+      2.2745625840034336
+    ],
+    "new": [
+      1.8823869999032468,
+      1.5815176670439541,
+      2.17582824989222,
+      2.7489485000260174,
+      3.1601073751226068,
+      1.803186000091955,
+      2.536825249902904,
+      3.0852024578489363,
+      2.088367917109281,
+      2.846044583944604
+    ]
+  }
+}

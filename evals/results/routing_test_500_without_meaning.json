@@ -1,0 +1,275 @@
+{
+  "model": "anthropic/claude-sonnet-5.5",
+  "agents": 500,
+  "split": "test",
+  "summary": {
+    "new_without_meaning": {
+      "requests": 14,
+      "right_agent_used": 0.7142857142857143,
+      "by_category": {
+        "paraphrase": "10/14"
+      },
+      "mistakes": {
+        "duplicate created": 4
+      },
+      "new_task_handled": "0/0",
+      "requests_that_searched": 3,
+      "input_tokens_per_request": 6802,
+      "cost_per_1000_requests": 16.35
+    }
+  },
+  "rows": [
+    {
+      "id": "paraphrase-01-0",
+      "category": "paraphrase",
+      "message": "has my landlord gotten back to me?",
+      "expected": "Alice Moreno Lease Renewal",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Alice Moreno Lease Renewal"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5438,
+      "cost": 0.012936,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-02-0",
+      "category": "paraphrase",
+      "message": "which departments blew past their spending last quarter?",
+      "expected": "Q3 Budget Analysis",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Q3 Budget Analysis"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5490,
+      "cost": 0.01288,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-04-0",
+      "category": "paraphrase",
+      "message": "when am i getting my teeth cleaned?",
+      "expected": "Dentist Appointment",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Dental Cleaning Appointment"
+      ],
+      "created": [
+        "Dental Cleaning Appointment"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5429,
+      "cost": 0.012928,
+      "correct": false,
+      "outcome": "duplicate created"
+    },
+    {
+      "id": "paraphrase-03-0",
+      "category": "paraphrase",
+      "message": "where were we going to eat sushi in japan?",
+      "expected": "Tokyo Restaurant Search",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Tokyo Restaurant Search"
+      ],
+      "created": [],
+      "searches": [
+        "sushi restaurant Japan trip"
+      ],
+      "steps": 2,
+      "input_tokens": 11379,
+      "cost": 0.025537999999999998,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-07-0",
+      "category": "paraphrase",
+      "message": "ask the recruiter if there's room on base salary",
+      "expected": "Vercel Job Offer",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Vercel Job Offer"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5457,
+      "cost": 0.013634,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-09-0",
+      "category": "paraphrase",
+      "message": "stop waking me up for workouts",
+      "expected": "Weekly Gym Reminder",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Weekly Gym Reminder"
+      ],
+      "created": [],
+      "searches": [
+        "workout wake-up reminder alarm"
+      ],
+      "steps": 2,
+      "input_tokens": 11583,
+      "cost": 0.028696,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-12-0",
+      "category": "paraphrase",
+      "message": "let the couple know my date is vegetarian",
+      "expected": "Sarah Wedding RSVP",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Sarah Wedding RSVP"
+      ],
+      "created": [],
+      "searches": [
+        "couple wedding RSVP dinner plus-one meal"
+      ],
+      "steps": 2,
+      "input_tokens": 11880,
+      "cost": 0.02757,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-15-0",
+      "category": "paraphrase",
+      "message": "let our backers know how the company's doing",
+      "expected": "Series A Investor Update",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Backer Update Draft"
+      ],
+      "created": [
+        "Backer Update Draft"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5457,
+      "cost": 0.014564,
+      "correct": false,
+      "outcome": "duplicate created"
+    },
+    {
+      "id": "paraphrase-17-0",
+      "category": "paraphrase",
+      "message": "did i pay for power this month?",
+      "expected": "Electric Bill Autopay",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Electric Bill Autopay"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5422,
+      "cost": 0.012804,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-22-0",
+      "category": "paraphrase",
+      "message": "does my accountant have everything he needs?",
+      "expected": "1099 Tax Documents",
+      "version": "new_without_meaning",
+      "chosen": [
+        "1099 Tax Documents"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5497,
+      "cost": 0.013704,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-23-0",
+      "category": "paraphrase",
+      "message": "how far am i supposed to jog this sunday?",
+      "expected": "Marathon Training Plan",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Marathon Training Plan"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5493,
+      "cost": 0.012856,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-25-0",
+      "category": "paraphrase",
+      "message": "when does my son play this weekend?",
+      "expected": "Kids Soccer Schedule",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Son's Weekend Game Schedule"
+      ],
+      "created": [
+        "Son's Weekend Game Schedule"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5530,
+      "cost": 0.01377,
+      "correct": false,
+      "outcome": "duplicate created"
+    },
+    {
+      "id": "paraphrase-28-0",
+      "category": "paraphrase",
+      "message": "how much will it cost to stop the kitchen from dripping?",
+      "expected": "Bob Plumbing Estimate",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Bob Plumbing Estimate"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5593,
+      "cost": 0.013576,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-29-0",
+      "category": "paraphrase",
+      "message": "did my language teacher send anything new?",
+      "expected": "Spanish Class Homework",
+      "version": "new_without_meaning",
+      "chosen": [
+        "Language Teacher Inbox Check"
+      ],
+      "created": [
+        "Language Teacher Inbox Check"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5582,
+      "cost": 0.013484,
+      "correct": false,
+      "outcome": "duplicate created"
+    }
+  ]
+}

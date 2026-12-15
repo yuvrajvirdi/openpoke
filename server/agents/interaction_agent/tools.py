@@ -5,9 +5,10 @@ import json
 from dataclasses import dataclass
 from typing import Any, Optional
 
+from ...config import get_settings
 from ...logging_config import logger
 from ...services.conversation import get_conversation_log
-from ...services.execution import get_agent_roster, get_execution_agent_logs
+from ...services.execution import get_agent_roster, get_embedder, get_execution_agent_logs, select_agents
 from ..execution_agent.batch_manager import ExecutionBatchManager
 
 
@@ -37,6 +38,24 @@ TOOL_SCHEMAS = [
                     "instructions": {"type": "string", "description": "Instructions for the agent to execute."},
                 },
                 "required": ["agent_name", "instructions"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "find_agents",
+            "description": "Search every existing agent by person, topic, or purpose. Use it before creating an agent when the task may continue earlier work but no agent in <active_agents> fits.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Who or what the agent would be about (e.g., 'landlord lease renewal').",
+                    },
+                },
+                "required": ["query"],
                 "additionalProperties": False,
             },
         },
@@ -111,13 +130,8 @@ _EXECUTION_BATCH_MANAGER = ExecutionBatchManager()
 # Create or reuse execution agent and dispatch instructions asynchronously
 def send_message_to_agent(agent_name: str, instructions: str) -> ToolResult:
     """Send instructions to an execution agent."""
-    roster = get_agent_roster()
-    roster.load()
-    existing_agents = set(roster.get_agents())
-    is_new = agent_name not in existing_agents
-
-    if is_new:
-        roster.add_agent(agent_name)
+    record, is_new = get_agent_roster().assign(agent_name, instructions)
+    agent_name = record.name
 
     get_execution_agent_logs().record_request(agent_name, instructions)
 
@@ -146,6 +160,26 @@ def send_message_to_agent(agent_name: str, instructions: str) -> ToolResult:
             "status": "submitted",
             "agent_name": agent_name,
             "new_agent_created": is_new,
+        },
+    )
+
+
+# Search the full roster, including agents left out of the prompt
+async def find_agents(query: str) -> ToolResult:
+    """Return the existing agents that best match a description."""
+    roster = get_agent_roster()
+    roster.load()
+    matches, total = await select_agents(
+        roster.get_records(),
+        query,
+        limit=get_settings().roster_prompt_limit,
+        embed=get_embedder(),
+    )
+    return ToolResult(
+        success=True,
+        payload={
+            "agents": [{"name": agent.name, "description": agent.description} for agent in matches],
+            "total_agents": total,
         },
     )
 
@@ -215,7 +249,7 @@ def get_tool_schemas():
 
 
 # Route tool calls to appropriate handlers with argument validation and error handling
-def handle_tool_call(name: str, arguments: Any) -> ToolResult:
+async def handle_tool_call(name: str, arguments: Any) -> ToolResult:
     """Handle tool calls from interaction agent."""
     try:
         if isinstance(arguments, str):
@@ -227,6 +261,8 @@ def handle_tool_call(name: str, arguments: Any) -> ToolResult:
 
         if name == "send_message_to_agent":
             return send_message_to_agent(**args)
+        if name == "find_agents":
+            return await find_agents(**args)
         if name == "send_message_to_user":
             return send_message_to_user(**args)
         if name == "send_draft":
