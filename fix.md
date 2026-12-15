@@ -178,8 +178,6 @@ else:
     tell_user(f"I couldn't run your reminder: {trigger.payload}")
 ```
 
-### Makes it slow, expensive or confusing
-
 **6. `wait` doesn't end the turn** 
 
 The model says "wait", the code asks it again, and it says "wait" again. A model that always waits gets called 8 times, then it errors. I first saw it after just saying "hi". Can fix this by ending the turn as soon as the model calls `wait`, instead of asking it again
