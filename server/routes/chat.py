@@ -25,6 +25,7 @@ def chat_history() -> ChatHistoryResponse:
 @router.delete("/history", response_model=ChatHistoryClearResponse)
 def clear_history() -> ChatHistoryClearResponse:
     from ..services import get_execution_agent_logs, get_agent_roster
+    from ..services.execution import get_embedding_cache
 
     # Clear conversation log
     log = get_conversation_log()
@@ -37,6 +38,7 @@ def clear_history() -> ChatHistoryClearResponse:
     # Clear agent roster
     roster = get_agent_roster()
     roster.clear()
+    get_embedding_cache().clear()
 
     # Clear stored triggers
     trigger_service = get_trigger_service()

@@ -30,6 +30,7 @@ _load_env_file()
 
 DEFAULT_APP_NAME = "OpenPoke Server"
 DEFAULT_APP_VERSION = "0.3.0"
+DEFAULT_MODEL = "anthropic/claude-sonnet-5.5"
 
 
 def _env_int(name: str, fallback: int) -> int:
@@ -37,6 +38,11 @@ def _env_int(name: str, fallback: int) -> int:
         return int(os.getenv(name, str(fallback)))
     except (TypeError, ValueError):
         return fallback
+
+
+def _env_model(name: str) -> str:
+    """Resolve a model: role-specific variable, then OPENPOKE_MODEL, then the default."""
+    return os.getenv(name) or os.getenv("OPENPOKE_MODEL") or DEFAULT_MODEL
 
 
 class Settings(BaseModel):
@@ -51,11 +57,15 @@ class Settings(BaseModel):
     server_port: int = Field(default=_env_int("OPENPOKE_PORT", 8001))
 
     # LLM model selection
-    interaction_agent_model: str = Field(default="anthropic/claude-sonnet-4")
-    execution_agent_model: str = Field(default="anthropic/claude-sonnet-4")
-    execution_agent_search_model: str = Field(default="anthropic/claude-sonnet-4")
-    summarizer_model: str = Field(default="anthropic/claude-sonnet-4")
-    email_classifier_model: str = Field(default="anthropic/claude-sonnet-4")
+    interaction_agent_model: str = Field(default=_env_model("OPENPOKE_INTERACTION_AGENT_MODEL"))
+    execution_agent_model: str = Field(default=_env_model("OPENPOKE_EXECUTION_AGENT_MODEL"))
+    execution_agent_search_model: str = Field(default=_env_model("OPENPOKE_SEARCH_MODEL"))
+    summarizer_model: str = Field(default=_env_model("OPENPOKE_SUMMARIZER_MODEL"))
+    email_classifier_model: str = Field(default=_env_model("OPENPOKE_EMAIL_CLASSIFIER_MODEL"))
+
+    # Agent roster search
+    roster_prompt_limit: int = Field(default=max(1, _env_int("OPENPOKE_ROSTER_PROMPT_LIMIT", 12)))
+    embedding_model: str = Field(default=os.getenv("OPENPOKE_EMBEDDING_MODEL", "openai/text-embedding-3-small"))
 
     # Credentials / integrations
     openrouter_api_key: Optional[str] = Field(default=os.getenv("OPENROUTER_API_KEY"))

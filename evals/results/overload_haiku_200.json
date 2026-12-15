@@ -1,0 +1,1819 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "agents": 200,
+  "split": "test",
+  "summary": {
+    "original": {
+      "requests": 51,
+      "right_agent_used": 0.8666666666666667,
+      "by_category": {
+        "ambiguous": "4/4",
+        "followup": "9/11",
+        "paraphrase": "11/14",
+        "direct": "12/12",
+        "dormant": "3/4",
+        "new": "6/6"
+      },
+      "mistakes": {
+        "duplicate created": 4,
+        "no agent used": 1,
+        "wrong agent": 1
+      },
+      "new_task_handled": "6/6",
+      "requests_that_searched": 0,
+      "input_tokens_per_request": 8736,
+      "cost_per_1000_requests": 1.1
+    },
+    "new": {
+      "requests": 51,
+      "right_agent_used": 0.9111111111111111,
+      "by_category": {
+        "ambiguous": "4/4",
+        "followup": "9/11",
+        "paraphrase": "13/14",
+        "direct": "11/12",
+        "dormant": "4/4",
+        "new": "6/6"
+      },
+      "mistakes": {
+        "no agent used": 1,
+        "wrong agent": 1,
+        "duplicate created": 2
+      },
+      "new_task_handled": "6/6",
+      "requests_that_searched": 1,
+      "input_tokens_per_request": 5678,
+      "cost_per_1000_requests": 0.76
+    }
+  },
+  "rows": [
+    {
+      "id": "ambiguous-00-0",
+      "category": "ambiguous",
+      "message": "tell alice chen friday lunch works",
+      "expected": "Email to Alice Chen",
+      "version": "original",
+      "chosen": [
+        "Email to Alice Chen"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8517,
+      "cost": 0.0010942,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "ambiguous-00-0",
+      "category": "ambiguous",
+      "message": "tell alice chen friday lunch works",
+      "expected": "Email to Alice Chen",
+      "version": "new",
+      "chosen": [
+        "Email to Alice Chen"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5514,
+      "cost": 0.0007439,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-00-0",
+      "category": "followup",
+      "message": "did she reply?",
+      "expected": "Email to Alice Chen",
+      "version": "original",
+      "chosen": [
+        "Email to Alice Chen"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8748,
+      "cost": 0.0010508,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-00-0",
+      "category": "followup",
+      "message": "did she reply?",
+      "expected": "Email to Alice Chen",
+      "version": "new",
+      "chosen": [
+        "Email to Alice Chen"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5707,
+      "cost": 0.0007227,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-00-1",
+      "category": "followup",
+      "message": "actually make it 1pm instead",
+      "expected": "Email to Alice Chen",
+      "version": "original",
+      "chosen": [
+        "Email to Alice Chen"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8696,
+      "cost": 0.0011661,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-00-1",
+      "category": "followup",
+      "message": "actually make it 1pm instead",
+      "expected": "Email to Alice Chen",
+      "version": "new",
+      "chosen": [
+        "Email to Alice Chen"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5694,
+      "cost": 0.0007889,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "ambiguous-01-0",
+      "category": "ambiguous",
+      "message": "ask alice about the rent increase",
+      "expected": "Alice Moreno Lease Renewal",
+      "version": "original",
+      "chosen": [
+        "Alice Moreno Lease Renewal"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8524,
+      "cost": 0.0011174,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "ambiguous-01-0",
+      "category": "ambiguous",
+      "message": "ask alice about the rent increase",
+      "expected": "Alice Moreno Lease Renewal",
+      "version": "new",
+      "chosen": [
+        "Alice Moreno Lease Renewal"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5524,
+      "cost": 0.0007709,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-01-0",
+      "category": "paraphrase",
+      "message": "has my landlord gotten back to me?",
+      "expected": "Alice Moreno Lease Renewal",
+      "version": "original",
+      "chosen": [
+        "Landlord Reply Check"
+      ],
+      "created": [
+        "Landlord Reply Check"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8459,
+      "cost": 0.0011149,
+      "correct": false,
+      "outcome": "duplicate created"
+    },
+    {
+      "id": "paraphrase-01-0",
+      "category": "paraphrase",
+      "message": "has my landlord gotten back to me?",
+      "expected": "Alice Moreno Lease Renewal",
+      "version": "new",
+      "chosen": [
+        "Alice Moreno Lease Renewal"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5438,
+      "cost": 0.0007108,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-01-0",
+      "category": "followup",
+      "message": "push back on the price a bit",
+      "expected": "Alice Moreno Lease Renewal",
+      "version": "new",
+      "chosen": [
+        "Alice Moreno Lease Renewal"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5717,
+      "cost": 0.0009002,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-01-0",
+      "category": "followup",
+      "message": "push back on the price a bit",
+      "expected": "Alice Moreno Lease Renewal",
+      "version": "original",
+      "chosen": [],
+      "created": [],
+      "searches": [],
+      "steps": 2,
+      "input_tokens": 17635,
+      "cost": 0.0019785000000000002,
+      "correct": false,
+      "outcome": "no agent used"
+    },
+    {
+      "id": "direct-02-0",
+      "category": "direct",
+      "message": "what did we find in the q3 budget?",
+      "expected": "Q3 Budget Analysis",
+      "version": "original",
+      "chosen": [
+        "Q3 Budget Analysis"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8577,
+      "cost": 0.0010087,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-02-0",
+      "category": "direct",
+      "message": "what did we find in the q3 budget?",
+      "expected": "Q3 Budget Analysis",
+      "version": "new",
+      "chosen": [
+        "Q3 Budget Analysis"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5566,
+      "cost": 0.0007176,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-02-0",
+      "category": "paraphrase",
+      "message": "which departments blew past their spending last quarter?",
+      "expected": "Q3 Budget Analysis",
+      "version": "original",
+      "chosen": [
+        "Q3 Budget Analysis"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8576,
+      "cost": 0.0010701,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-02-0",
+      "category": "paraphrase",
+      "message": "which departments blew past their spending last quarter?",
+      "expected": "Q3 Budget Analysis",
+      "version": "new",
+      "chosen": [
+        "Q3 Budget Analysis"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5525,
+      "cost": 0.0006885,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-02-0",
+      "category": "followup",
+      "message": "send that summary to dana",
+      "expected": "Q3 Budget Analysis",
+      "version": "original",
+      "chosen": [
+        "Q3 Budget Analysis"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8704,
+      "cost": 0.0012214,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-02-0",
+      "category": "followup",
+      "message": "send that summary to dana",
+      "expected": "Q3 Budget Analysis",
+      "version": "new",
+      "chosen": [],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5674,
+      "cost": 0.0007874,
+      "correct": false,
+      "outcome": "no agent used"
+    },
+    {
+      "id": "direct-03-0",
+      "category": "direct",
+      "message": "any more tokyo restaurant ideas?",
+      "expected": "Tokyo Restaurant Search",
+      "version": "original",
+      "chosen": [
+        "Tokyo Restaurant Search"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8517,
+      "cost": 0.0010167,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-03-0",
+      "category": "direct",
+      "message": "any more tokyo restaurant ideas?",
+      "expected": "Tokyo Restaurant Search",
+      "version": "new",
+      "chosen": [
+        "Tokyo Restaurant Search"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5481,
+      "cost": 0.0007441,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-03-0",
+      "category": "paraphrase",
+      "message": "where were we going to eat sushi in japan?",
+      "expected": "Tokyo Restaurant Search",
+      "version": "original",
+      "chosen": [
+        "Tokyo Restaurant Search"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8460,
+      "cost": 0.001036,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-03-0",
+      "category": "paraphrase",
+      "message": "where were we going to eat sushi in japan?",
+      "expected": "Tokyo Restaurant Search",
+      "version": "new",
+      "chosen": [
+        "Tokyo Restaurant Search"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5420,
+      "cost": 0.000704,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-03-0",
+      "category": "followup",
+      "message": "book the second one",
+      "expected": "Tokyo Restaurant Search",
+      "version": "original",
+      "chosen": [
+        "Tokyo Restaurant Search"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8640,
+      "cost": 0.0012695,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-03-0",
+      "category": "followup",
+      "message": "book the second one",
+      "expected": "Tokyo Restaurant Search",
+      "version": "new",
+      "chosen": [
+        "Tokyo Restaurant Search"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5643,
+      "cost": 0.0008403,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-04-0",
+      "category": "direct",
+      "message": "when's my dentist appointment?",
+      "expected": "Dentist Appointment",
+      "version": "original",
+      "chosen": [
+        "Dentist Appointment"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8521,
+      "cost": 0.0010291,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-04-0",
+      "category": "direct",
+      "message": "when's my dentist appointment?",
+      "expected": "Dentist Appointment",
+      "version": "new",
+      "chosen": [
+        "Dentist Appointment"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5569,
+      "cost": 0.0006974,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-04-0",
+      "category": "paraphrase",
+      "message": "when am i getting my teeth cleaned?",
+      "expected": "Dentist Appointment",
+      "version": "original",
+      "chosen": [
+        "Dentist Appointment"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8528,
+      "cost": 0.0010428,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-04-0",
+      "category": "paraphrase",
+      "message": "when am i getting my teeth cleaned?",
+      "expected": "Dentist Appointment",
+      "version": "new",
+      "chosen": [
+        "Dentist Appointment"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5548,
+      "cost": 0.0006883,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "dormant-04-0",
+      "category": "dormant",
+      "message": "reschedule the dr patel visit",
+      "expected": "Dentist Appointment",
+      "version": "original",
+      "chosen": [
+        "Dr Patel Reschedule"
+      ],
+      "created": [
+        "Dr Patel Reschedule"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8514,
+      "cost": 0.0011139,
+      "correct": false,
+      "outcome": "duplicate created"
+    },
+    {
+      "id": "dormant-04-0",
+      "category": "dormant",
+      "message": "reschedule the dr patel visit",
+      "expected": "Dentist Appointment",
+      "version": "new",
+      "chosen": [
+        "Dentist Appointment"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5484,
+      "cost": 0.0007584,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-07-0",
+      "category": "direct",
+      "message": "reply to the vercel offer",
+      "expected": "Vercel Job Offer",
+      "version": "original",
+      "chosen": [
+        "Vercel Job Offer"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8515,
+      "cost": 0.001048,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-07-0",
+      "category": "direct",
+      "message": "reply to the vercel offer",
+      "expected": "Vercel Job Offer",
+      "version": "new",
+      "chosen": [
+        "Vercel Job Offer"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5503,
+      "cost": 0.0007453,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-07-0",
+      "category": "paraphrase",
+      "message": "ask the recruiter if there's room on base salary",
+      "expected": "Vercel Job Offer",
+      "version": "original",
+      "chosen": [
+        "Vercel Job Offer"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8469,
+      "cost": 0.0011119,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-07-0",
+      "category": "paraphrase",
+      "message": "ask the recruiter if there's room on base salary",
+      "expected": "Vercel Job Offer",
+      "version": "new",
+      "chosen": [
+        "Vercel Job Offer"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5449,
+      "cost": 0.0007144,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-07-0",
+      "category": "followup",
+      "message": "make it sound less desperate",
+      "expected": "Vercel Job Offer",
+      "version": "original",
+      "chosen": [
+        "Vercel Job Offer"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8694,
+      "cost": 0.0011234,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-07-0",
+      "category": "followup",
+      "message": "make it sound less desperate",
+      "expected": "Vercel Job Offer",
+      "version": "new",
+      "chosen": [
+        "Vercel Job Offer"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5697,
+      "cost": 0.0008367,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-09-0",
+      "category": "direct",
+      "message": "skip my gym reminder this friday",
+      "expected": "Weekly Gym Reminder",
+      "version": "original",
+      "chosen": [
+        "Weekly Gym Reminder"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8523,
+      "cost": 0.0009878,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-09-0",
+      "category": "direct",
+      "message": "skip my gym reminder this friday",
+      "expected": "Weekly Gym Reminder",
+      "version": "new",
+      "chosen": [
+        "Weekly Gym Reminder"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5539,
+      "cost": 0.0007259,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-09-0",
+      "category": "paraphrase",
+      "message": "stop waking me up for workouts",
+      "expected": "Weekly Gym Reminder",
+      "version": "original",
+      "chosen": [
+        "Weekly Gym Reminder"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8514,
+      "cost": 0.0010869,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-09-0",
+      "category": "paraphrase",
+      "message": "stop waking me up for workouts",
+      "expected": "Weekly Gym Reminder",
+      "version": "new",
+      "chosen": [
+        "Weekly Gym Reminder"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5494,
+      "cost": 0.0008344,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-09-0",
+      "category": "followup",
+      "message": "make it 6:30 instead",
+      "expected": "Weekly Gym Reminder",
+      "version": "original",
+      "chosen": [
+        "Weekly Gym Reminder"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8702,
+      "cost": 0.0010632,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-09-0",
+      "category": "followup",
+      "message": "make it 6:30 instead",
+      "expected": "Weekly Gym Reminder",
+      "version": "new",
+      "chosen": [
+        "Weekly Gym Reminder"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5707,
+      "cost": 0.0007177,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-12-0",
+      "category": "direct",
+      "message": "did i rsvp to sarah's wedding?",
+      "expected": "Sarah Wedding RSVP",
+      "version": "original",
+      "chosen": [
+        "Sarah Wedding RSVP"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8530,
+      "cost": 0.001046,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-12-0",
+      "category": "direct",
+      "message": "did i rsvp to sarah's wedding?",
+      "expected": "Sarah Wedding RSVP",
+      "version": "new",
+      "chosen": [
+        "Sarah Wedding RSVP"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5552,
+      "cost": 0.0007597,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-12-0",
+      "category": "paraphrase",
+      "message": "let the couple know my date is vegetarian",
+      "expected": "Sarah Wedding RSVP",
+      "version": "original",
+      "chosen": [
+        "Couple Dietary Note"
+      ],
+      "created": [
+        "Couple Dietary Note"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8587,
+      "cost": 0.0011677,
+      "correct": false,
+      "outcome": "duplicate created"
+    },
+    {
+      "id": "paraphrase-12-0",
+      "category": "paraphrase",
+      "message": "let the couple know my date is vegetarian",
+      "expected": "Sarah Wedding RSVP",
+      "version": "new",
+      "chosen": [
+        "Sarah Wedding RSVP"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5620,
+      "cost": 0.0008095,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "ambiguous-12-0",
+      "category": "ambiguous",
+      "message": "tell sarah i'm bringing a plus one to the ceremony",
+      "expected": "Sarah Wedding RSVP",
+      "version": "original",
+      "chosen": [
+        "Sarah Wedding RSVP"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8527,
+      "cost": 0.0011252,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "ambiguous-12-0",
+      "category": "ambiguous",
+      "message": "tell sarah i'm bringing a plus one to the ceremony",
+      "expected": "Sarah Wedding RSVP",
+      "version": "new",
+      "chosen": [
+        "Sarah Wedding RSVP"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5551,
+      "cost": 0.0008516,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-15-0",
+      "category": "direct",
+      "message": "start on this month's investor update",
+      "expected": "Series A Investor Update",
+      "version": "original",
+      "chosen": [
+        "Series A Investor Update"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8580,
+      "cost": 0.0010905,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-15-0",
+      "category": "direct",
+      "message": "start on this month's investor update",
+      "expected": "Series A Investor Update",
+      "version": "new",
+      "chosen": [
+        "Series A Investor Update"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5539,
+      "cost": 0.0007214,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-15-0",
+      "category": "paraphrase",
+      "message": "let our backers know how the company's doing",
+      "expected": "Series A Investor Update",
+      "version": "original",
+      "chosen": [
+        "Backer Update Draft"
+      ],
+      "created": [
+        "Backer Update Draft"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8464,
+      "cost": 0.0011234,
+      "correct": false,
+      "outcome": "duplicate created"
+    },
+    {
+      "id": "paraphrase-15-0",
+      "category": "paraphrase",
+      "message": "let our backers know how the company's doing",
+      "expected": "Series A Investor Update",
+      "version": "new",
+      "chosen": [
+        "Series A Investor Update"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5466,
+      "cost": 0.0007811,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-15-0",
+      "category": "followup",
+      "message": "add that we hired two engineers",
+      "expected": "Series A Investor Update",
+      "version": "original",
+      "chosen": [
+        "Series A Investor Update"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8749,
+      "cost": 0.0010444,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-15-0",
+      "category": "followup",
+      "message": "add that we hired two engineers",
+      "expected": "Series A Investor Update",
+      "version": "new",
+      "chosen": [
+        "Series A Investor Update"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5729,
+      "cost": 0.0007124,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-17-0",
+      "category": "direct",
+      "message": "did the pg&e bill go through?",
+      "expected": "Electric Bill Autopay",
+      "version": "original",
+      "chosen": [
+        "Electric Bill Autopay"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8469,
+      "cost": 0.0010364,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-17-0",
+      "category": "direct",
+      "message": "did the pg&e bill go through?",
+      "expected": "Electric Bill Autopay",
+      "version": "new",
+      "chosen": [
+        "Electric Bill Autopay"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5481,
+      "cost": 0.0006981,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-17-0",
+      "category": "paraphrase",
+      "message": "did i pay for power this month?",
+      "expected": "Electric Bill Autopay",
+      "version": "original",
+      "chosen": [
+        "Electric Bill Autopay"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8510,
+      "cost": 0.001047,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-17-0",
+      "category": "paraphrase",
+      "message": "did i pay for power this month?",
+      "expected": "Electric Bill Autopay",
+      "version": "new",
+      "chosen": [
+        "Electric Bill Autopay"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5474,
+      "cost": 0.0007049,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-17-0",
+      "category": "followup",
+      "message": "remind me on the 5th instead",
+      "expected": "Electric Bill Autopay",
+      "version": "original",
+      "chosen": [
+        "Mom's Birthday Reminder"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8754,
+      "cost": 0.0010804,
+      "correct": false,
+      "outcome": "wrong agent"
+    },
+    {
+      "id": "direct-22-0",
+      "category": "direct",
+      "message": "are all my 1099s in?",
+      "expected": "1099 Tax Documents",
+      "version": "original",
+      "chosen": [
+        "1099 Tax Documents"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8520,
+      "cost": 0.001048,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-17-0",
+      "category": "followup",
+      "message": "remind me on the 5th instead",
+      "expected": "Electric Bill Autopay",
+      "version": "new",
+      "chosen": [
+        "Mom's Birthday Reminder"
+      ],
+      "created": [],
+      "searches": [
+        "mom's birthday reminder"
+      ],
+      "steps": 2,
+      "input_tokens": 12128,
+      "cost": 0.0014648,
+      "correct": false,
+      "outcome": "wrong agent"
+    },
+    {
+      "id": "direct-22-0",
+      "category": "direct",
+      "message": "are all my 1099s in?",
+      "expected": "1099 Tax Documents",
+      "version": "new",
+      "chosen": [
+        ""
+      ],
+      "created": [
+        ""
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5491,
+      "cost": 0.0006986,
+      "correct": false,
+      "outcome": "duplicate created"
+    },
+    {
+      "id": "paraphrase-22-0",
+      "category": "paraphrase",
+      "message": "does my accountant have everything he needs?",
+      "expected": "1099 Tax Documents",
+      "version": "original",
+      "chosen": [
+        "1099 Tax Documents"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8517,
+      "cost": 0.0010572,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-22-0",
+      "category": "paraphrase",
+      "message": "does my accountant have everything he needs?",
+      "expected": "1099 Tax Documents",
+      "version": "new",
+      "chosen": [
+        "1099 Tax Documents"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5507,
+      "cost": 0.0007402,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "dormant-22-0",
+      "category": "dormant",
+      "message": "forward the late 1099 to robert",
+      "expected": "1099 Tax Documents",
+      "version": "original",
+      "chosen": [
+        "1099 Tax Documents"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8470,
+      "cost": 0.0011855,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "dormant-22-0",
+      "category": "dormant",
+      "message": "forward the late 1099 to robert",
+      "expected": "1099 Tax Documents",
+      "version": "new",
+      "chosen": [
+        "1099 Tax Documents"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5446,
+      "cost": 0.0007931,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-23-0",
+      "category": "direct",
+      "message": "what's my marathon long run this week?",
+      "expected": "Marathon Training Plan",
+      "version": "original",
+      "chosen": [
+        "Marathon Training Plan"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8510,
+      "cost": 0.001048,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-23-0",
+      "category": "direct",
+      "message": "what's my marathon long run this week?",
+      "expected": "Marathon Training Plan",
+      "version": "new",
+      "chosen": [
+        "Marathon Training Plan"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5470,
+      "cost": 0.000696,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-23-0",
+      "category": "paraphrase",
+      "message": "how far am i supposed to jog this sunday?",
+      "expected": "Marathon Training Plan",
+      "version": "original",
+      "chosen": [
+        "Marathon Training Plan"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8517,
+      "cost": 0.0011442,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-23-0",
+      "category": "paraphrase",
+      "message": "how far am i supposed to jog this sunday?",
+      "expected": "Marathon Training Plan",
+      "version": "new",
+      "chosen": [
+        "Marathon Training Plan"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5534,
+      "cost": 0.0007159,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-23-0",
+      "category": "followup",
+      "message": "my knee hurts, pause it for a week",
+      "expected": "Marathon Training Plan",
+      "version": "original",
+      "chosen": [
+        "Marathon Training Plan"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8645,
+      "cost": 0.001026,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-23-0",
+      "category": "followup",
+      "message": "my knee hurts, pause it for a week",
+      "expected": "Marathon Training Plan",
+      "version": "new",
+      "chosen": [
+        "Marathon Training Plan"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5640,
+      "cost": 0.000748,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-25-0",
+      "category": "direct",
+      "message": "what time is leo's soccer game?",
+      "expected": "Kids Soccer Schedule",
+      "version": "original",
+      "chosen": [
+        "Kids Soccer Schedule"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8575,
+      "cost": 0.0010135,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-25-0",
+      "category": "direct",
+      "message": "what time is leo's soccer game?",
+      "expected": "Kids Soccer Schedule",
+      "version": "new",
+      "chosen": [
+        "Kids Soccer Schedule"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5550,
+      "cost": 0.0006915,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-25-0",
+      "category": "paraphrase",
+      "message": "when does my son play this weekend?",
+      "expected": "Kids Soccer Schedule",
+      "version": "original",
+      "chosen": [
+        "Kids Soccer Schedule"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8521,
+      "cost": 0.0010636,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-25-0",
+      "category": "paraphrase",
+      "message": "when does my son play this weekend?",
+      "expected": "Kids Soccer Schedule",
+      "version": "new",
+      "chosen": [
+        "Kids Soccer Schedule"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5538,
+      "cost": 0.0007018,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-25-0",
+      "category": "followup",
+      "message": "remind me an hour before instead",
+      "expected": "Kids Soccer Schedule",
+      "version": "original",
+      "chosen": [
+        "Kids Soccer Schedule"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8750,
+      "cost": 0.001143,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "followup-25-0",
+      "category": "followup",
+      "message": "remind me an hour before instead",
+      "expected": "Kids Soccer Schedule",
+      "version": "new",
+      "chosen": [
+        "Kids Soccer Schedule"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5697,
+      "cost": 0.0007387,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "ambiguous-28-0",
+      "category": "ambiguous",
+      "message": "ask bob how much to fix the sink",
+      "expected": "Bob Plumbing Estimate",
+      "version": "original",
+      "chosen": [
+        "Bob Plumbing Estimate"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8571,
+      "cost": 0.0010446,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "ambiguous-28-0",
+      "category": "ambiguous",
+      "message": "ask bob how much to fix the sink",
+      "expected": "Bob Plumbing Estimate",
+      "version": "new",
+      "chosen": [
+        "Bob Plumbing Estimate"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5583,
+      "cost": 0.0007873,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-28-0",
+      "category": "paraphrase",
+      "message": "how much will it cost to stop the kitchen from dripping?",
+      "expected": "Bob Plumbing Estimate",
+      "version": "original",
+      "chosen": [
+        "Bob Plumbing Estimate"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8593,
+      "cost": 0.0011153,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-28-0",
+      "category": "paraphrase",
+      "message": "how much will it cost to stop the kitchen from dripping?",
+      "expected": "Bob Plumbing Estimate",
+      "version": "new",
+      "chosen": [
+        "Bob Plumbing Estimate"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5622,
+      "cost": 0.0007577,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "dormant-28-0",
+      "category": "dormant",
+      "message": "did bob ever send the plumbing estimate?",
+      "expected": "Bob Plumbing Estimate",
+      "version": "original",
+      "chosen": [
+        "Bob Plumbing Estimate"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8461,
+      "cost": 0.0010181,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "dormant-28-0",
+      "category": "dormant",
+      "message": "did bob ever send the plumbing estimate?",
+      "expected": "Bob Plumbing Estimate",
+      "version": "new",
+      "chosen": [
+        "Bob Plumbing Estimate"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5474,
+      "cost": 0.0007149,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-29-0",
+      "category": "direct",
+      "message": "cancel this week's spanish homework reminder",
+      "expected": "Spanish Class Homework",
+      "version": "original",
+      "chosen": [
+        "Spanish Class Homework"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8464,
+      "cost": 0.0009969,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "direct-29-0",
+      "category": "direct",
+      "message": "cancel this week's spanish homework reminder",
+      "expected": "Spanish Class Homework",
+      "version": "new",
+      "chosen": [
+        "Spanish Class Homework"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5482,
+      "cost": 0.0006632,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-29-0",
+      "category": "paraphrase",
+      "message": "did my language teacher send anything new?",
+      "expected": "Spanish Class Homework",
+      "version": "original",
+      "chosen": [
+        "Spanish Class Homework"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8579,
+      "cost": 0.0010999,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "paraphrase-29-0",
+      "category": "paraphrase",
+      "message": "did my language teacher send anything new?",
+      "expected": "Spanish Class Homework",
+      "version": "new",
+      "chosen": [
+        "Language Teacher Inbox Check"
+      ],
+      "created": [
+        "Language Teacher Inbox Check"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5577,
+      "cost": 0.0008007,
+      "correct": false,
+      "outcome": "duplicate created"
+    },
+    {
+      "id": "dormant-29-0",
+      "category": "dormant",
+      "message": "restart the spanish class reminders",
+      "expected": "Spanish Class Homework",
+      "version": "original",
+      "chosen": [
+        "Spanish Class Homework"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8518,
+      "cost": 0.0010598,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "dormant-29-0",
+      "category": "dormant",
+      "message": "restart the spanish class reminders",
+      "expected": "Spanish Class Homework",
+      "version": "new",
+      "chosen": [
+        "Spanish Class Homework"
+      ],
+      "created": [],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5545,
+      "cost": 0.0006935,
+      "correct": true,
+      "outcome": "right agent"
+    },
+    {
+      "id": "new-01",
+      "category": "new",
+      "message": "remind me to water the ferns every sunday",
+      "expected": null,
+      "version": "original",
+      "chosen": [
+        "Water Ferns Reminder"
+      ],
+      "created": [
+        "Water Ferns Reminder"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8526,
+      "cost": 0.0009546,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-01",
+      "category": "new",
+      "message": "remind me to water the ferns every sunday",
+      "expected": null,
+      "version": "new",
+      "chosen": [
+        "Water Ferns Sunday Reminder"
+      ],
+      "created": [
+        "Water Ferns Sunday Reminder"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5484,
+      "cost": 0.0006559,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-03",
+      "category": "new",
+      "message": "write to coach ramirez about the swim meet",
+      "expected": null,
+      "version": "original",
+      "chosen": [
+        "Email to Coach Ramirez Swim Meet"
+      ],
+      "created": [
+        "Email to Coach Ramirez Swim Meet"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8468,
+      "cost": 0.0011058,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-03",
+      "category": "new",
+      "message": "write to coach ramirez about the swim meet",
+      "expected": null,
+      "version": "new",
+      "chosen": [
+        "Email to Coach Ramirez Swim Meet"
+      ],
+      "created": [
+        "Email to Coach Ramirez Swim Meet"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5456,
+      "cost": 0.0008261,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-04",
+      "category": "new",
+      "message": "ask hannah if she can cat-sit in february",
+      "expected": null,
+      "version": "original",
+      "chosen": [
+        "Hannah Cat-Sitting Request"
+      ],
+      "created": [
+        "Hannah Cat-Sitting Request"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8526,
+      "cost": 0.0011026,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-04",
+      "category": "new",
+      "message": "ask hannah if she can cat-sit in february",
+      "expected": null,
+      "version": "new",
+      "chosen": [
+        "Hannah Cat-Sit February"
+      ],
+      "created": [
+        "Hannah Cat-Sit February"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5527,
+      "cost": 0.0008027,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-06",
+      "category": "new",
+      "message": "draft a thank you note to the hospice nurses",
+      "expected": null,
+      "version": "original",
+      "chosen": [
+        "Hospice Nurses Thank You Note"
+      ],
+      "created": [
+        "Hospice Nurses Thank You Note"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8574,
+      "cost": 0.0011289,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-06",
+      "category": "new",
+      "message": "draft a thank you note to the hospice nurses",
+      "expected": null,
+      "version": "new",
+      "chosen": [
+        "Hospice Nurses Thank You Note"
+      ],
+      "created": [
+        "Hospice Nurses Thank You Note"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5571,
+      "cost": 0.0008521,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-07",
+      "category": "new",
+      "message": "remind me to return the rental tux monday",
+      "expected": null,
+      "version": "original",
+      "chosen": [
+        "Rental Tux Return Reminder"
+      ],
+      "created": [
+        "Rental Tux Return Reminder"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8577,
+      "cost": 0.0011547,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-07",
+      "category": "new",
+      "message": "remind me to return the rental tux monday",
+      "expected": null,
+      "version": "new",
+      "chosen": [
+        "Rental Tux Return Reminder"
+      ],
+      "created": [
+        "Rental Tux Return Reminder"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5531,
+      "cost": 0.0008066,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-09",
+      "category": "new",
+      "message": "email zoning about the shed permit",
+      "expected": null,
+      "version": "original",
+      "chosen": [
+        "Zoning Shed Permit Email"
+      ],
+      "created": [
+        "Zoning Shed Permit Email"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 8457,
+      "cost": 0.0010902,
+      "correct": true,
+      "outcome": "new agent"
+    },
+    {
+      "id": "new-09",
+      "category": "new",
+      "message": "email zoning about the shed permit",
+      "expected": null,
+      "version": "new",
+      "chosen": [
+        "Email to Zoning Office Shed Permit"
+      ],
+      "created": [
+        "Email to Zoning Office Shed Permit"
+      ],
+      "searches": [],
+      "steps": 1,
+      "input_tokens": 5401,
+      "cost": 0.0007731,
+      "correct": true,
+      "outcome": "new agent"
+    }
+  ]
+}
